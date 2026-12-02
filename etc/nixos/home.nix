@@ -34,9 +34,10 @@
     ./htop.nix
     ./llama.nix
     ./man.nix
+    ./newsboat.nix
     ./nvim.nix
     ./readline.nix
-    ./rg.nix
+    ./ripgrep.nix
     # ./r.nix
     ./scripts.nix
     ./ssh.nix

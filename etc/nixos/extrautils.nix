@@ -18,7 +18,6 @@
     pkgs.lm_sensors
     pkgs.lsof
     pkgs.mpv
-    pkgs.newsflash
     pkgs.nmap
     pkgs.nvme-cli
     pkgs.openssl
