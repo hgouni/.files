@@ -17,6 +17,8 @@
       bind-key l open
       bind-key g home
       bind-key G end
+
+      confirm-mark-feed-read no
     '';
   };
 
