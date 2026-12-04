@@ -11,6 +11,7 @@
     "cuda_cudart"
     "cuda_nvcc"
     "cuda_nvrtc"
+    "cuda_nvml_dev"
     "libcublas"
     "libnvvm"
   ];
