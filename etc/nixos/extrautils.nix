@@ -15,6 +15,7 @@
     pkgs.keepassxc
     pkgs.krita
     pkgs.libsixel
+    (pkgs.llama-cpp.override { cudaSupport = true; })
     pkgs.lm_sensors
     pkgs.lsof
     pkgs.mpv
