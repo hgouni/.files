@@ -72,8 +72,6 @@
     };
   };
 
-  services.logind.settings.Login.HandlePowerKey = "hibernate";
-
   # Set your time zone.
   time.timeZone = "Etc/GMT";
 
@@ -177,6 +175,8 @@
   ];
 
   services = {
+    logind.settings.Login.HandlePowerKey = "hibernate";
+
     resolved = {
       enable = true;
       settings.Resolve.LLMNR = "false";
@@ -205,6 +205,10 @@
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
       };
+    };
+
+    tailscale = {
+      enable = true;
     };
 
     caddy = lib.mkIf config.machineSpecific.server {
