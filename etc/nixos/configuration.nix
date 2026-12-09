@@ -207,9 +207,7 @@
       };
     };
 
-    tailscale = {
-      enable = true;
-    };
+    tailscale.enable = true;
 
     caddy = lib.mkIf config.machineSpecific.server {
       enable = false;
