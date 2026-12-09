@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ osConfig, lib, pkgs, ... }:
 
 {
   home.packages = [
-    (pkgs.llama-cpp.override { cudaSupport = true; })
+    (lib.mkIf osConfig.machineSpecific.server
+      (pkgs.llama-cpp.override { cudaSupport = true; }))
   ];
 }
