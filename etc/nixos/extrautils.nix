@@ -45,6 +45,7 @@
     pkgs.xdg-utils
     pkgs.xlsclients
     pkgs.xournalpp
+    pkgs.yt-dlp
     pkgs.zbar
     pkgs.zip
     pkgs.zotero
