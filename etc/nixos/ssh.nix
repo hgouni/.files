@@ -62,10 +62,11 @@
         serverAliveInterval = 60;
       };
 
-      "hambone" = {
-        Hostname = "128.237.79.4";
-        User = "hemant";
-      };
+      # TODO: re-enable after CMU IT disaster resolved
+      # "hambone" = {
+      #   Hostname = "128.237.79.4";
+      #   User = "hemant";
+      # };
 
       "hambone.initramfs" = {
         Hostname = "128.237.79.4";

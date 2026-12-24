@@ -207,6 +207,7 @@
       };
     };
 
+    # TODO: remove after CMU IT disaster resolved
     tailscale.enable = true;
 
     caddy = lib.mkIf config.machineSpecific.server {
