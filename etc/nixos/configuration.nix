@@ -218,6 +218,7 @@
     caddy = lib.mkIf (config.machineSpecific.name == "hambone") {
       # TODO: re-enable after CMU IT disaster resolved
       enable = false;
+      # http_pass generated with `caddy hash-password`
       extraConfig = ''
         hambone.hgouni.com {
           basic_auth {
