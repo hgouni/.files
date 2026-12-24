@@ -17,7 +17,7 @@
     ./nvidia.nix
   ];
 
-# TODO: remove upon zotero 11
+  # TODO: remove upon zotero 11
   nixpkgs.config.allowUnfreePackages = [
     "firefox-esr-140-bin-unwrapped"
   ];
@@ -50,11 +50,14 @@
       };
     };
 
+    # TODO: audit machineSpecific everywhere
     kernelParams = lib.mkIf (config.machineSpecific.name == "hambone") [
-      # from kernel.org/doc/Documentation/filesystems/nfs/nfsroot.txt
-      # machine ip : _ : gateway : netmask : _ : nic name : {off (static), on (all), dhcp, ...}
-      # "ip=128.237.79.4::128.237.79.1:255.255.255.192::enp0s31f6:off"
-      "ip=dhcp"
+      # man 8 systemd-network-generator.service, man 7 dracut.cmdline
+      # ip=<interface>:{dhcp|on|any|dhcp6|auto6|link6}[:[<mtu>][:<macaddr>]]
+      #
+      # specify interface so networkd won't get stuck configuring wlan0 via
+      # dhcp (carried over from initramfs environment)
+      "ip=enp0s31f6:dhcp"
     ];
 
     initrd = {
@@ -109,8 +112,10 @@
     wait-online.enable = config.machineSpecific.ethernet;
     networks = {
       "10-virt" = {
-        matchConfig.Type = "ether";
-        matchConfig.Virtualization = true;
+        matchConfig = {
+          Type = "ether";
+          Virtualization = true;
+        };
         networkConfig.DHCP = "yes";
       };
       "10-desktop" = lib.mkIf config.machineSpecific.ethernet {
