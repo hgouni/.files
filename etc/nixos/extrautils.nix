@@ -37,6 +37,7 @@
     pkgs.usbutils
     pkgs.virt-manager
     pkgs.watchexec
+    pkgs.waypipe
     pkgs.wev
     pkgs.wf-recorder
     pkgs.wget
