@@ -50,7 +50,6 @@
       };
     };
 
-    # TODO: audit machineSpecific everywhere
     kernelParams = lib.mkIf (config.machineSpecific.name == "hambone") [
       # man 8 systemd-network-generator.service, man 7 dracut.cmdline
       # ip=<interface>:{dhcp|on|any|dhcp6|auto6|link6}[:[<mtu>][:<macaddr>]]
@@ -215,7 +214,8 @@
     # TODO: remove after CMU IT disaster resolved
     tailscale.enable = true;
 
-    caddy = lib.mkIf config.machineSpecific.server {
+    caddy = lib.mkIf (config.machineSpecific.name == "hambone") {
+      # TODO: re-enable after CMU IT disaster resolved
       enable = false;
       extraConfig = ''
         hambone.hgouni.com {
