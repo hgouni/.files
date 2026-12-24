@@ -88,6 +88,7 @@
     # Per-interface useDHCP will be mandatory in the future, so this generated config
     # replicates the default behaviour.
     useDHCP = false;
+
     nameservers = [
       "1.1.1.1"
       "1.0.0.1"
@@ -95,6 +96,7 @@
       "149.112.112.112"
     ];
 
+    # exclusively for wireless networking
     wireless.iwd = {
       enable = true;
       # enable automatic dhcp for wireless networks
@@ -102,12 +104,11 @@
     };
   };
 
+  # exclusively for wired networking
   systemd.network = {
     enable = true;
     # systemd-networkd-wait-online.service will fail because iwd usually
-    # manages our internet connection
-    #
-    # only enable for desktops, which should have a wired internet connection
+    # manages our internet connection. only enable for machines with ethernet
     wait-online.enable = config.machineSpecific.ethernet;
     networks = {
       "10-virt" = {
