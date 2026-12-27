@@ -24,7 +24,7 @@ do
     case "$opt" in
         '?' | 'h')
             printf '%s\n%s\n%s\t\t%s\n%s\t\t%s\n%s\t\t%s\n%s\t\t%s\n%s\t\t%s\n%s\t\t%s\n%s\t\t%s\n' \
-                "Usage: $argv_0 [-hprsief]" \
+                "Usage: $argv_0 [-hprsie]" \
                 'Update nixos and reboot.' \
                 '-h'      'Show this help text.' \
                 '-p'      'Suspend without prompting.' \
