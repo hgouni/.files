@@ -96,11 +96,14 @@
       "149.112.112.112"
     ];
 
-    # exclusively for wireless networking
-    wireless.iwd = {
+    networkmanager = {
       enable = true;
-      # enable automatic dhcp for wireless networks
-      settings.General.EnableNetworkConfiguration = true;
+
+      # see man 5 networkmanager.conf, section Device List Format
+      unmanaged = [
+        "*"
+        "except:type:wifi"
+      ];
     };
   };
 
@@ -248,6 +251,7 @@
         "libvirtd"
         "wheel"
         "wireshark"
+        "networkmanager"
       ];
       # users are not managed declaratively by default, so this is just
       # the password used when no other has been imperatively set

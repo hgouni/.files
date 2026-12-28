@@ -11,6 +11,7 @@
     pkgs.gnupg
     pkgs.hyperfine
     pkgs.imagemagick
+    pkgs.iw
     pkgs.jq
     pkgs.keepassxc
     pkgs.krita
