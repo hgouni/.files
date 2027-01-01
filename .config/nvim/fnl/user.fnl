@@ -31,6 +31,7 @@
 
 (std.set-options {:shada "!,'100,<0,s10,h" ; turn off saving register contents
                   :modeline false
+                  :tags ""
                   :splitbelow true
                   :cursorline true
                   :autowriteall true

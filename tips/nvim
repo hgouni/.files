@@ -90,3 +90,6 @@ A few tips:
 
 34. :verbose set <opt> to see where an option was last set from, helpful for
     debugging
+
+35. :h '<opt>' (with quotes) allows you to jump to the helptext for <opt> even
+    if there's a conflicting helptext category for it (e.g. tags vs 'tags')
